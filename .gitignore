@@ -1,0 +1,38 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.sum
+
+# 环境变量
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 前端
+web/node_modules/
+web/dist/
+web/.umi/
+web/.umi-production/
+
+# 日志
+logs/
+*.log
+
+# 临时文件
+tmp/
+temp/
+

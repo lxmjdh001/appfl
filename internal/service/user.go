@@ -131,3 +131,56 @@ func (s *UserService) VerifyToken(tokenString string) (uint, string, error) {
 
 	return 0, "", errors.New("无效的Token")
 }
+
+// GetUserByEmail 根据邮箱获取用户
+func (s *UserService) GetUserByEmail(email string) (*model.User, error) {
+	var user model.User
+	err := s.db.Where("email = ?", email).First(&user).Error
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+// GetUserByGoogleID 根据GoogleID获取用户
+func (s *UserService) GetUserByGoogleID(googleID string) (*model.User, error) {
+	var user model.User
+	err := s.db.Where("google_id = ?", googleID).First(&user).Error
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+// CreateUserFromGoogle 从Google信息创建用户
+func (s *UserService) CreateUserFromGoogle(googleID, email, name, avatar string) (*model.User, error) {
+	user := &model.User{
+		Username:      email,
+		Email:         email,
+		Nickname:      name,
+		Avatar:        avatar,
+		GoogleID:      googleID,
+		OAuthProvider: "google",
+		EmailVerified: true, // Google登录的邮箱已验证
+		Password:      "",   // Google登录用户无密码
+		Role:          "user",
+		Status:        true,
+	}
+	
+	err := s.db.Create(user).Error
+	if err != nil {
+		return nil, err
+	}
+	
+	return user, nil
+}
+
+// GenerateToken 生成JWT Token（导出方法供handler使用）
+func (s *UserService) GenerateToken(userID uint, role string) (string, error) {
+	return s.generateToken(userID, role)
+}
+
+// GetDB 获取数据库实例
+func (s *UserService) GetDB() *gorm.DB {
+	return s.db
+}

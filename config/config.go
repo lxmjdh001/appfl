@@ -12,6 +12,7 @@ type Config struct {
 	Database DatabaseConfig `yaml:"database"`
 	Redis    RedisConfig    `yaml:"redis"`
 	JWT      JWTConfig      `yaml:"jwt"`
+	Google   GoogleConfig   `yaml:"google"`
 }
 
 type ServerConfig struct {
@@ -43,6 +44,11 @@ type JWTConfig struct {
 	ExpireHour int    `yaml:"expire_hour"`
 }
 
+type GoogleConfig struct {
+	ClientID     string `yaml:"client_id"`
+	ClientSecret string `yaml:"client_secret"`
+}
+
 func Load() (*Config, error) {
 	configFile := "config/config.yaml"
 	
@@ -66,6 +72,12 @@ func Load() (*Config, error) {
 	}
 	if jwtSecret := os.Getenv("JWT_SECRET"); jwtSecret != "" {
 		cfg.JWT.Secret = jwtSecret
+	}
+	if googleClientID := os.Getenv("GOOGLE_CLIENT_ID"); googleClientID != "" {
+		cfg.Google.ClientID = googleClientID
+	}
+	if googleClientSecret := os.Getenv("GOOGLE_CLIENT_SECRET"); googleClientSecret != "" {
+		cfg.Google.ClientSecret = googleClientSecret
 	}
 
 	return &cfg, nil

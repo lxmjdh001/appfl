@@ -1,6 +1,9 @@
 package handler
 
 import (
+	"context"
+	"encoding/json"
+	"io"
 	"net/http"
 
 	"go7/internal/model"
@@ -158,4 +161,147 @@ func (h *UserHandler) Logout(c *gin.Context) {
 		"code":    200,
 		"message": "登出成功",
 	})
+}
+
+// GoogleLogin Google登录
+// @Summary Google登录
+// @Description Google OAuth登录接口
+// @Tags 认证管理
+// @Accept json
+// @Produce json
+// @Param login body model.GoogleLoginRequest true "Google凭证"
+// @Success 200 {object} Response "登录成功"
+// @Failure 400 {object} Response "请求参数错误"
+// @Failure 401 {object} Response "Google Token验证失败"
+// @Failure 500 {object} Response "内部服务器错误"
+// @Router /api/v1/auth/google/login [post]
+func (h *UserHandler) GoogleLogin(c *gin.Context) {
+	var req model.GoogleLoginRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"code":    400,
+			"message": "参数错误",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	// 验证Google Token
+	googleUserInfo, err := h.verifyGoogleToken(req.Credential)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"code":    401,
+			"message": "Google Token验证失败",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	// 提取Google用户信息
+	googleID := googleUserInfo["sub"].(string)
+	email := googleUserInfo["email"].(string)
+	name := googleUserInfo["name"].(string)
+	picture := ""
+	if pic, ok := googleUserInfo["picture"].(string); ok {
+		picture = pic
+	}
+
+	// 先尝试通过GoogleID查找用户
+	user, err := h.userService.GetUserByGoogleID(googleID)
+	if err != nil {
+		// 用户不存在，尝试通过邮箱查找
+		user, err = h.userService.GetUserByEmail(email)
+		if err != nil {
+			// 邮箱也不存在，创建新用户
+			user, err = h.userService.CreateUserFromGoogle(googleID, email, name, picture)
+			if err != nil {
+				c.JSON(http.StatusInternalServerError, gin.H{
+					"code":    500,
+					"message": "创建用户失败",
+					"error":   err.Error(),
+				})
+				return
+			}
+		} else {
+			// 邮箱存在但GoogleID为空，绑定GoogleID
+			user.GoogleID = googleID
+			user.OAuthProvider = "google"
+			user.EmailVerified = true
+			if user.Avatar == "" {
+				user.Avatar = picture
+			}
+			h.userService.GetDB().Save(user)
+		}
+	}
+
+	// 检查用户状态
+	if !user.Status {
+		c.JSON(http.StatusForbidden, gin.H{
+			"code":    403,
+			"message": "账号已被禁用",
+		})
+		return
+	}
+
+	// 生成JWT Token
+	token, err := h.userService.GenerateToken(user.ID, user.Role)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"code":    500,
+			"message": "生成Token失败",
+			"error":   err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"code":    200,
+		"message": "登录成功",
+		"data": gin.H{
+			"token": token,
+			"user": gin.H{
+				"id":       user.ID,
+				"username": user.Username,
+				"email":    user.Email,
+				"nickname": user.Nickname,
+				"avatar":   user.Avatar,
+				"role":     user.Role,
+			},
+		},
+	})
+}
+
+// verifyGoogleToken 验证Google Token
+func (h *UserHandler) verifyGoogleToken(credential string) (map[string]interface{}, error) {
+	// 调用Google的tokeninfo API验证token
+	url := "https://oauth2.googleapis.com/tokeninfo?id_token=" + credential
+	
+	ctx := context.Background()
+	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, err
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+
+	var tokenInfo map[string]interface{}
+	if err := json.Unmarshal(body, &tokenInfo); err != nil {
+		return nil, err
+	}
+
+	return tokenInfo, nil
 }

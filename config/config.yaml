@@ -24,3 +24,7 @@ redis:
 jwt:
   secret: ""
   expire_hour: 24
+
+google:
+  client_id: ""  # 通过环境变量GOOGLE_CLIENT_ID设置
+  client_secret: ""  # 通过环境变量GOOGLE_CLIENT_SECRET设置

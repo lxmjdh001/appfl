@@ -31,6 +31,7 @@ func RegisterRoutes(r *gin.Engine, db *gorm.DB, rdb *redis.Client) {
 			auth.POST("/login", userHandler.Login)
 			auth.POST("/register", userHandler.Register)
 			auth.POST("/logout", userHandler.Logout)
+			auth.POST("/google/login", userHandler.GoogleLogin) // Google登录
 		}
 
 		// 菜单管理

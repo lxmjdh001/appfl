@@ -5,6 +5,57 @@
 (function () {
   const _root = document.querySelector('#root');
   if (_root && _root.innerHTML === '') {
+    
+    // 根据浏览器语言设置获取加载文字
+    function getLoadingTexts() {
+      const lang = navigator.language || navigator.userLanguage;
+      const langCode = lang.split('-')[0]; // 获取主要语言代码
+      
+      const texts = {
+        'zh': {
+          title: '正在加载资源',
+          subtitle: '初次加载资源可能需要较多时间 请耐心等待'
+        },
+        'ja': {
+          title: 'リソースを読み込み中',
+          subtitle: '初回リソース読み込みには時間がかかる場合があります。しばらくお待ちください'
+        },
+        'pt': {
+          title: 'Carregando recursos',
+          subtitle: 'O carregamento inicial de recursos pode levar algum tempo, por favor aguarde'
+        },
+        'id': {
+          title: 'Memuat sumber daya',
+          subtitle: 'Pemuatan sumber daya awal mungkin memerlukan waktu, harap bersabar'
+        },
+        'bn': {
+          title: 'রিসোর্স লোড হচ্ছে',
+          subtitle: 'প্রাথমিক রিসোর্স লোডিংয়ে বেশি সময় লাগতে পারে, অনুগ্রহ করে অপেক্ষা করুন'
+        },
+        'fa': {
+          title: 'در حال بارگذاری منابع',
+          subtitle: 'بارگذاری اولیه منابع ممکن است زمان بیشتری نیاز داشته باشد، لطفاً صبر کنید'
+        },
+        'en': {
+          title: 'Loading resources',
+          subtitle: 'Initial resource loading may take some time, please be patient'
+        }
+      };
+      
+      // 如果是繁体中文
+      if (lang.includes('TW') || lang.includes('HK') || lang.includes('MO')) {
+        return {
+          title: '正在載入資源',
+          subtitle: '初次載入資源可能需要較多時間 請耐心等待'
+        };
+      }
+      
+      // 返回对应语言的文字，如果没有则返回英文
+      return texts[langCode] || texts['en'];
+    }
+    
+    const loadingTexts = getLoadingTexts();
+    
     _root.innerHTML = `
       <style>
         html,
@@ -191,10 +242,10 @@
           </div>
         </div>
         <div class="loading-title">
-          正在加载资源
+          ${loadingTexts.title}
         </div>
         <div class="loading-sub-title">
-          初次加载资源可能需要较多时间 请耐心等待
+          ${loadingTexts.subtitle}
         </div>
       </div>
     `;

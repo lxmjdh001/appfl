@@ -4,12 +4,30 @@ import { request } from '@umijs/max';
 
 /** 获取当前的用户 GET /api/currentUser */
 export async function currentUser(options?: { [key: string]: any }) {
-  return request<{
-    data: API.CurrentUser;
-  }>('/api/currentUser', {
+  const response = await request<{code: number, message: string, data: any}>('http://localhost:9000/api/currentUser', {
     method: 'GET',
+    headers: {
+      // 从 localStorage 获取 token 并添加到请求头
+      'Authorization': localStorage.getItem('token') ? `Bearer ${localStorage.getItem('token')}` : '',
+    },
     ...(options || {}),
   });
+  
+  // 后端返回的是 model.UserInfo，需要转换为前端期望的格式
+  if (response.data) {
+    const userInfo = response.data;
+    const currentUser: API.CurrentUser = {
+      name: userInfo.nickname || userInfo.username, // 使用 nickname 或 username 作为 name
+      avatar: userInfo.avatar,
+      userid: userInfo.userid?.toString(),
+      email: userInfo.email,
+      access: userInfo.role,
+    };
+    return { data: currentUser };
+  }
+  
+  // 如果后端返回 null，则返回 null
+  return { data: null };
 }
 
 /** 退出登录接口 POST /api/login/outLogin */
@@ -20,9 +38,9 @@ export async function outLogin(options?: { [key: string]: any }) {
   });
 }
 
-/** 登录接口 POST /api/login/account */
+/** 登录接口 POST /api/v1/auth/login */
 export async function login(body: API.LoginParams, options?: { [key: string]: any }) {
-  return request<API.LoginResult>('/api/login/account', {
+  const response = await request<{code: number, message: string, data: any}>('http://localhost:9000/api/v1/auth/login', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -30,6 +48,14 @@ export async function login(body: API.LoginParams, options?: { [key: string]: an
     data: body,
     ...(options || {}),
   });
+  
+  // 如果登录成功，保存 token 到 localStorage
+  if (response.code === 200 && response.data && response.data.token) {
+    localStorage.setItem('token', response.data.token);
+  }
+  
+  // 返回data部分，让前端代码正常工作
+  return response.data;
 }
 
 /** 此处后端没有提供注释 GET /api/notices */

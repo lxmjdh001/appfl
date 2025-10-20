@@ -29,27 +29,60 @@ export default [
     component: './Welcome',
   },
   {
-    path: '/admin',
-    name: 'admin',
-    icon: 'crown',
-    access: 'canAdmin',
+    path: '/system',
+    name: 'system',
+    icon: 'setting',
     routes: [
       {
-        path: '/admin',
-        redirect: '/admin/sub-page',
+        path: '/system/menu',
+        name: 'menu-management',
+        component: './System/Menu',
       },
       {
-        path: '/admin/sub-page',
-        name: 'sub-page',
-        component: './Admin',
+        path: '/system/user',
+        name: 'user-management',
+        component: './System/User',
+      },
+      {
+        path: '/system/site-config',
+        name: 'site-config',
+        component: './System/SiteConfig',
       },
     ],
   },
   {
-    name: 'list.table-list',
-    icon: 'table',
-    path: '/list',
-    component: './table-list',
+    path: '/overseas',
+    name: 'overseas',
+    icon: 'global',
+    routes: [
+      {
+        path: '/overseas/kakao',
+        name: 'kakao-list',
+        component: './Overseas/Kakao',
+      },
+      {
+        path: '/overseas/whatsapp',
+        name: 'whatsapp-list',
+        component: './Overseas/WhatsApp',
+      },
+      {
+        path: '/overseas/whatsapp/stats/:id',
+        name: 'whatsapp-stats',
+        component: './Overseas/WhatsApp/StatsPage',
+        hideInMenu: true,
+        layout: false,
+      },
+      {
+        path: '/overseas/line',
+        name: 'line-list',
+        component: './Overseas/Line',
+      },
+      {
+        path: '/overseas/tg',
+        name: 'tg-list',
+        component: './Overseas/TG',
+      },
+    ],
   },
   {
     path: '/',

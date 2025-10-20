@@ -1,104 +1,72 @@
-# Go7 - 高性能营销系统
+# 🌍 海外分流系统 (AppFL)
 
-基于 Go 1.24 + Gin + React + Ant Design Pro 开发的高性能营销管理系统。
+一个基于Go + React的高性能海外分流管理系统，支持WhatsApp、KakaoTalk、Line、Telegram等多平台服务管理。
 
-## 🚀 技术栈
+## ✨ 核心功能
 
-### 后端
-- **语言**: Go 1.24
-- **框架**: Gin 1.10
-- **ORM**: GORM 1.25
-- **数据库**: MySQL 8.0
-- **缓存**: Redis 7.0
-- **认证**: JWT
+### 🚀 多平台服务管理
+- **WhatsApp**: 支持wa.me链接和手机号分流
+- **KakaoTalk**: KakaoTalk链接管理
+- **Line**: Line链接和ID管理  
+- **Telegram**: Telegram链接和用户名管理
 
-### 前端
-- **框架**: React 18 + TypeScript
-- **UI**: Ant Design 5.x + Ant Design Pro
-- **构建**: Umi 4
-- **状态管理**: Zustand
-- **HTTP**: Axios
+### 📊 智能分流系统
+- **访问规则**: 顺序访问 / 随机访问
+- **IP锁定**: 确保同一IP始终访问同一客服
+- **实时统计**: UV/PV统计，支持HyperLogLog高效统计
+- **分流数据编辑**: 支持实时编辑链接内容
 
-## 📁 项目结构
+### 🎨 现代化界面
+- **主题切换**: 浅色/深色主题一键切换
+- **响应式设计**: 适配各种设备
+- **顶部导航**: 现代化布局设计
+- **全屏背景**: 可自定义背景图案
 
-```
-go7/
-├── cmd/
-│   └── server/
-│       └── main.go                 # 程序入口
-├── internal/
-│   ├── api/                        # API 层
-│   ├── service/                    # 业务逻辑层
-│   ├── repository/                 # 数据访问层
-│   ├── model/                      # 数据模型
-│   ├── middleware/                 # 中间件
-│   └── pkg/                        # 工具包
-│       ├── database/               # 数据库
-│       └── cache/                  # 缓存
-├── web/                            # 前端项目
-│   ├── src/
-│   │   ├── pages/                  # 页面
-│   │   ├── services/               # API 调用
-│   │   └── components/             # 组件
-│   └── package.json
-├── config/
-│   └── config.yaml                 # 配置文件
-├── go.mod
-└── README.md
-```
+## 🛠️ 技术架构
 
-## 🔧 环境要求
+### 后端技术栈
+- **Go 1.21+**: 高性能后端语言
+- **Gin**: 轻量级Web框架
+- **GORM**: ORM数据库操作
+- **Redis**: 缓存和统计存储
+- **MySQL**: 主数据库
 
-- Go 1.24+
+### 前端技术栈
+- **React 19**: 现代化前端框架
+- **Ant Design Pro**: 企业级UI组件库
+- **TypeScript**: 类型安全
+- **UmiJS**: 前端工程化框架
+
+## 🚀 快速部署
+
+### 环境要求
+- Go 1.21+
 - Node.js 18+
 - MySQL 8.0+
-- Redis 7.0+
+- Redis 6.0+
 
-## 📦 快速开始
-
-### 1. 安装 Go 1.24
-
-**macOS**:
+### 1. 克隆项目
 ```bash
-brew install go@1.24
+git clone git@github.com:lxmjdh001/appfl.git
+cd appfl
 ```
 
-**Linux**:
+### 2. 后端部署
 ```bash
-wget https://go.dev/dl/go1.24.linux-amd64.tar.gz
-sudo tar -C /usr/local -xzf go1.24.linux-amd64.tar.gz
-export PATH=$PATH:/usr/local/go/bin
-```
-
-### 2. 克隆项目
-
-```bash
-cd /Users/chaoteng/Desktop/7c/go7
-```
-
-### 3. 配置环境变量
-
-复制环境变量示例文件:
-```bash
-cp .env.example .env
-```
-
-编辑 `.env` 文件，配置数据库和 Redis 连接信息。
-
-### 4. 启动后端
-
-```bash
-# 下载依赖
+# 安装依赖
 go mod tidy
 
-# 运行服务
+# 配置数据库
+cp config/config.yaml.example config/config.yaml
+# 编辑 config/config.yaml 配置数据库连接
+
+# 启动后端服务
 go run cmd/server/main.go
+# 或使用脚本启动
+./scripts/start.sh
 ```
 
-后端服务将在 `http://localhost:9000` 启动。
-
-### 5. 启动前端
-
+### 3. 前端部署
 ```bash
 cd web
 
@@ -106,217 +74,160 @@ cd web
 npm install
 
 # 启动开发服务器
-npm run dev
-```
+npm start
 
-前端服务将在 `http://localhost:8000` 启动。
-
-## 🎯 核心功能
-
-### 1. 会员系统
-- ✅ JWT 认证
-- ✅ VIP 等级管理
-- ✅ UV 配额限制
-- ✅ 富通支付对接
-
-### 2. 斗篷系统
-- ✅ 三种状态（停用/启用/审核）
-- ✅ IP 黑名单
-- ✅ 国家访问控制
-- ✅ 中文浏览器拦截
-
-### 3. 落地页系统
-- ✅ 落地页管理
-- ✅ 访问统计
-- ✅ UV 限制
-- ✅ 表单收集
-
-### 4. 海外分流
-- ✅ Telegram 分流
-- ✅ WhatsApp 分流
-- ✅ Kakao 分流
-- ✅ Line 分流
-- ✅ IP/UA 去重
-
-### 5. 回传系统
-- ✅ TikTok 回传
-- ✅ Facebook 回传
-- ✅ Google 回传
-- ✅ 事件去重
-
-### 6. 域名管理
-- ✅ 自定义域名
-- ✅ SSL 自动申请
-- ✅ 宝塔 API 集成
-
-### 7. 活码系统
-- ✅ 二维码轮询
-- ✅ IP 锁定
-- ✅ 访问统计
-
-### 8. 建站系统
-- ✅ 可视化编辑
-- ✅ 组件配置
-- ✅ 访问追踪
-
-## 🔒 性能优化
-
-### 并发保护（5层）
-1. **限流器**: 5000 QPS，突发 10000
-2. **超时控制**: Context WithTimeout
-3. **连接池**: MySQL 50，Redis 100
-4. **熔断器**: Circuit Breaker
-5. **降级策略**: Fallback
-
-### 缓存策略
-- **斗篷配置**: Redis 2小时
-- **会员信息**: Redis 2小时
-- **GeoIP 查询**: Redis 24小时
-- **UV 配额**: Redis 5分钟
-
-### 性能指标
-| 场景 | Django | Go (优化后) | 提升 |
-|------|--------|------------|------|
-| 斗篷检测 | 100ms | 5-10ms | **10-20x** |
-| IP 去重 | 50ms | 0.5ms | **100x** |
-| 落地页访问 | 150ms | 15-20ms | **7-10x** |
-| 并发 QPS | 500 | 5000+ | **10x+** |
-
-## 📝 API 文档
-
-### 健康检查
-```bash
-GET http://localhost:9000/health
-```
-
-### 认证
-```bash
-POST /api/v1/auth/login
-POST /api/v1/auth/register
-POST /api/v1/auth/logout
-```
-
-### 斗篷
-```bash
-GET    /api/v1/cloak/list
-POST   /api/v1/cloak/create
-GET    /api/v1/cloak/:id
-PUT    /api/v1/cloak/:id
-DELETE /api/v1/cloak/:id
-```
-
-### 落地页
-```bash
-GET    /api/v1/landing/list
-POST   /api/v1/landing/create
-GET    /api/v1/landing/:id
-PUT    /api/v1/landing/:id
-DELETE /api/v1/landing/:id
-```
-
-更多 API 文档请查看代码注释。
-
-## 🛠️ 开发命令
-
-### 后端
-```bash
-# 运行服务
-go run cmd/server/main.go
-
-# 构建
-go build -o bin/server cmd/server/main.go
-
-# 测试
-go test ./...
-
-# 格式化
-go fmt ./...
-```
-
-### 前端
-```bash
-# 开发
-npm run dev
-
-# 构建
+# 构建生产版本
 npm run build
-
-# 代码检查
-npm run lint
-
-# 格式化
-npm run prettier
 ```
 
-## 📄 配置说明
+### 4. 数据库初始化
+```bash
+# 自动创建表结构（首次运行时会自动创建）
+# 或手动执行SQL脚本
+```
 
-编辑 `config/config.yaml`:
+## 📋 API接口文档
 
+### 服务管理接口
+```bash
+# WhatsApp服务
+GET    /api/v1/whatsapp/services          # 获取服务列表
+POST   /api/v1/whatsapp/services          # 创建服务
+PUT    /api/v1/whatsapp/services/:id       # 更新服务
+DELETE /api/v1/whatsapp/services/:id       # 删除服务
+PUT    /api/v1/whatsapp/link/edit          # 编辑链接内容
+
+# KakaoTalk服务
+GET    /api/v1/kakao/services              # 获取服务列表
+POST   /api/v1/kakao/services              # 创建服务
+PUT    /api/v1/kakao/services/:id          # 更新服务
+DELETE /api/v1/kakao/services/:id          # 删除服务
+PUT    /api/v1/kakao/link/edit             # 编辑链接内容
+
+# Line服务
+GET    /api/v1/line/services               # 获取服务列表
+POST   /api/v1/line/services               # 创建服务
+PUT    /api/v1/line/services/:id           # 更新服务
+DELETE /api/v1/line/services/:id           # 删除服务
+PUT    /api/v1/line/link/edit              # 编辑链接内容
+
+# Telegram服务
+GET    /api/v1/tg/services                 # 获取服务列表
+POST   /api/v1/tg/services                 # 创建服务
+PUT    /api/v1/tg/services/:id             # 更新服务
+DELETE /api/v1/tg/services/:id              # 删除服务
+PUT    /api/v1/tg/link/edit                # 编辑链接内容
+```
+
+### 统计接口
+```bash
+# 访问统计
+GET    /api/v1/{platform}/stats            # 获取统计数据
+GET    /api/v1/{platform}/traffic-data     # 获取分流数据
+GET    /api/v1/{platform}/historical-stats # 获取历史统计
+```
+
+### 短链跳转
+```bash
+# 短链访问
+GET    /s/:shortCode                       # KakaoTalk短链
+GET    /w/:shortCode                       # WhatsApp短链
+GET    /l/:shortCode                       # Line短链
+GET    /t/:shortCode                       # Telegram短链
+```
+
+## 🔧 配置说明
+
+### 数据库配置 (config/config.yaml)
 ```yaml
-server:
-  port: 9000
-  mode: debug  # debug 或 release
-
 database:
   host: localhost
   port: 3306
-  user: root
-  password: ""
-  database: go7
+  username: root
+  password: password
+  dbname: appfl
 
 redis:
   host: localhost
   port: 6379
   password: ""
+  db: 0
 
-jwt:
-  secret: ""  # 至少 32 位
-  expire_hour: 24
+server:
+  port: 9000
+  mode: release
 ```
 
-## 🚢 部署
+### 前端配置 (web/config/config.ts)
+```typescript
+// API基础URL
+const API_BASE_URL = 'http://localhost:9000/api/v1';
 
-### Docker 部署
-```bash
-# 构建镜像
-docker build -t go7:latest .
-
-# 运行容器
-docker run -d -p 9000:9000 go7:latest
+// 代理配置
+proxy: {
+  '/api': {
+    target: 'http://localhost:9000',
+    changeOrigin: true,
+  },
+}
 ```
 
-### 生产环境
-1. 设置环境变量
-2. 修改 `config.yaml` 中的 mode 为 `release`
-3. 使用 Nginx 反向代理
-4. 配置 SSL 证书
+## 📊 性能指标
 
-## 📊 系统架构图
+- **并发处理**: 支持1秒10000请求
+- **响应时间**: 平均响应时间 < 100ms
+- **内存占用**: Redis HyperLogLog仅需12KB统计数百万UV
+- **数据库**: 支持高并发读写操作
 
-```
-┌─────────────────────────┐
-│   Nginx (负载均衡)       │
-└────────┬────────────────┘
-         │
-    ┌────▼────┐  ┌─────────┐
-    │ Go API  │  │ Go API  │  (多实例)
-    │ :9000   │  │ :9001   │
-    └────┬────┘  └────┬────┘
-         │            │
-    ┌────▼────────────▼────┐
-    │   Redis (缓存)        │
-    └────────┬──────────────┘
-             │
-    ┌────────▼──────────────┐
-    │   MySQL (数据库)      │
-    └───────────────────────┘
-```
+## 🔐 安全特性
 
-## 📞 技术支持
+- **中间件认证**: JWT Token认证
+- **CORS配置**: 跨域请求控制
+- **限流保护**: 防止恶意请求
+- **错误恢复**: 自动错误处理和恢复
+- **IP锁定**: 防止恶意刷量
 
-如有问题，请查看 `Go项目重构计划.md` 了解详细的技术设计。
+## 🎯 使用场景
 
-## 📜 许可证
+### 客服分流
+- 多平台客服链接统一管理
+- 智能分流减少客服压力
+- 实时统计客服工作量
 
-MIT License
+### 营销推广
+- 多平台推广链接管理
+- A/B测试不同链接效果
+- 精准统计转化率
 
+### 业务监控
+- 实时访问统计
+- 异常流量监控
+- 业务数据分析
+
+## 🤝 贡献指南
+
+1. Fork 项目
+2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 打开 Pull Request
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+
+## 📞 联系方式
+
+- 项目链接: [https://github.com/lxmjdh001/appfl](https://github.com/lxmjdh001/appfl)
+- 问题反馈: [Issues](https://github.com/lxmjdh001/appfl/issues)
+
+## 🙏 致谢
+
+- [Ant Design Pro](https://pro.ant.design/) - 企业级UI设计语言
+- [Gin](https://gin-gonic.com/) - Go Web框架
+- [GORM](https://gorm.io/) - Go ORM库
+- [Redis](https://redis.io/) - 内存数据库
+
+---
+
+⭐ 如果这个项目对你有帮助，请给它一个星标！
